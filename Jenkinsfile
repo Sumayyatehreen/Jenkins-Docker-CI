@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "summ-app"
+        DOCKER_CMD = "C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
     }
 
     stages {
@@ -21,14 +22,14 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "\"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat "\"${DOCKER_CMD}\" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "\"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "\"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe\" push ${REGISTRY}/${IMAGE_NAME}:latest"
+                bat "\"${DOCKER_CMD}\" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                bat "\"${DOCKER_CMD}\" push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
