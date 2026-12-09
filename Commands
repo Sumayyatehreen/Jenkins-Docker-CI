@@ -14,6 +14,30 @@ Delete the image and pull from the Registry
 ------------------------------------------------------------------
 docker pull localhost:5000/anil-demo-app:1
 
+mine ... 
+docker rm -f local-registry
+# 1. Start local Docker registry
+docker run -d -p 5000:5000 --restart=always --name local-registry registry:2
+
+# [BROWSER] Open: http://localhost:5000/v2/_catalog
+# [BROWSER] Verify output: {"repositories":[]}
+
+# 2. Check Python version and path (Windows)
+python --version
+where.exe python
+
+# [BROWSER] Open Jenkins -> Select 'devops' pipeline -> Click 'Build Now'
+# [BROWSER] Open: http://localhost:5000/v2/summ-app/tags/list
+# [BROWSER] Verify output: {"name":"summ-app","tags":["latest","4","3"]}
+
+# 3. Pull tag 3 from local registry
+docker pull localhost:5000/summ-app:3
+
+# [BROWSER] Open Jenkins -> Pipeline Overview -> Delete Build #4
+
+# 4. Confirm tag 4 still pulls from local registry
+docker pull localhost:5000/summ-app:4
+
 if error occurs for docker
 Jenkins -> settings -> system 
 Under Global properties (near the top):
